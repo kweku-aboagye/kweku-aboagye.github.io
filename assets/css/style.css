@@ -1579,3 +1579,15 @@ body:has(.projects-details)::before {
 @media (min-width: 769px) and (max-width: 991px) {
   .experience .logo-wall { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* CodePath iOS apps: one details page with a tile per app */
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app-tile{display:flex;flex-direction:column;background:#111;border:1px solid #222;border-radius:14px;overflow:hidden;color:#fff;position:relative;transition:border-color .2s}
+.app-tile:hover{border-color:#18d26e;color:#fff}
+.app-tile img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(100%)}
+.app-tile:hover img{filter:none}
+.app-tile div{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.app-tile strong{font-size:15px}.app-tile span{font-size:13px;color:rgba(255,255,255,.6)}
+.app-tile i{position:absolute;right:12px;bottom:14px;color:rgba(255,255,255,.5)}
+@media(max-width:768px){.app-grid{grid-template-columns:1fr 1fr}}
+.app-tile div{padding-right:38px}

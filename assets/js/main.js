@@ -225,7 +225,7 @@
  */
 (function() {
   const counts = {
-    projects: document.querySelectorAll('.projects-item').length,
+    projects: [...document.querySelectorAll('.projects-item')].reduce((n, el) => n + Number(el.dataset.apps || 1), 0),
     clients: document.querySelectorAll('.projects-wrap[data-client]').length,
     wip: document.querySelectorAll('.projects-wip').length
   }
