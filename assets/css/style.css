@@ -1415,3 +1415,103 @@ body:has(.projects-details)::before {
 @media (max-width: 768px) {
   .experience .logo-mark { transform: scale(0.75); }
 }
+
+/* Logo tiles: context always visible — logo up top, what it was underneath */
+.experience .logo-tile { height: 150px; }
+.experience .logo-mark { inset: 0 0 58px 0; opacity: 0.75; transform: none; }
+.experience .logo-meta {
+  inset: auto 0 0 0;
+  height: 58px;
+  opacity: 1;
+  transform: none;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+.experience .logo-meta strong {
+  flex: 1;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.experience .logo-meta em { margin: 0; }
+.experience .logo-kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #18d26e;
+  border: 1px solid rgba(24, 210, 110, 0.4);
+  border-radius: 50px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.experience .logo-tile:hover .logo-mark,
+.experience .logo-tile:focus .logo-mark { opacity: 1; transform: none; }
+.experience .logo-tile:hover .logo-meta,
+.experience .logo-tile:focus .logo-meta { transform: none; }
+@media (hover: none) {
+  .experience .logo-tile { height: 150px; }
+  .experience .logo-mark { inset: 0 0 58px 0; }
+  .experience .logo-meta { inset: auto 0 0 0; }
+}
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 170px; }
+  .experience .logo-mark { inset: 0 0 78px 0; }
+  .experience .logo-meta { height: 78px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; padding: 0 12px; }
+  .experience .logo-meta strong { flex: none; max-width: 100%; font-size: 12px; }
+}
+/* Two-row caption so roles are never cut off */
+.experience .logo-tile { height: 168px; }
+.experience .logo-mark { inset: 0 0 72px 0; }
+.experience .logo-meta {
+  height: 72px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: start;
+  row-gap: 6px;
+  column-gap: 8px;
+}
+.experience .logo-kind { grid-column: 1; grid-row: 1; }
+.experience .logo-meta em { grid-column: 2; grid-row: 1; justify-self: end; }
+.experience .logo-meta strong { grid-column: 1 / -1; grid-row: 2; white-space: normal; overflow: visible; }
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 180px; }
+  .experience .logo-mark { inset: 0 0 84px 0; }
+  .experience .logo-meta { height: 84px; display: grid; }
+}
+/* Phones: one tile per row, logo left and caption right */
+@media (max-width: 768px) {
+  .experience .logo-wall { grid-template-columns: 1fr; gap: 10px; }
+  .experience .logo-tile { height: 96px; }
+  .experience .logo-mark { inset: 0 auto 0 0; width: 46%; transform: scale(0.62); }
+  .experience .logo-meta {
+    inset: 0 0 0 46%;
+    height: auto;
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 112px; }
+  .experience .logo-mark { width: 42%; }
+  .experience .logo-meta {
+    inset: 0 0 0 42%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: 4px;
+    padding: 0 14px;
+  }
+  .experience .logo-kind { grid-column: 1; grid-row: 1; }
+  .experience .logo-meta strong { grid-column: 1; grid-row: 2; }
+  .experience .logo-meta em { grid-column: 1; grid-row: 3; justify-self: start; }
+}
