@@ -80,6 +80,13 @@ Notes:
 - Give every `<img>` real `alt` text — the project cards use the project name.
 - `assets/vendor/**` is vendored third-party code. Do not edit it.
 
+## Cache busting
+
+Every page links `style.css` and `main.js` with a `?v=<hash>` query. After
+changing either file, run `./scripts/bust-cache.sh` so the hashes update;
+otherwise visitors (and GitHub Pages' CDN, which caches for ~10 minutes) can
+get new HTML with old CSS, and new markup renders unstyled.
+
 ## Deploying
 
 Pushing to `main` publishes. There is no build step to run and no CI, so a
