@@ -1412,3 +1412,6 @@ body:has(.projects-details)::before {
 }
 .experience .now-logo img.logo-wide { height: auto; width: 200px; }
 .experience .logo-mark img.logo-mlh { height: auto; width: 120px; }
+@media (max-width: 768px) {
+  .experience .logo-mark { transform: scale(0.75); }
+}
