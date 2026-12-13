@@ -1515,3 +1515,14 @@ body:has(.projects-details)::before {
   .experience .logo-meta strong { grid-column: 1; grid-row: 2; }
   .experience .logo-meta em { grid-column: 1; grid-row: 3; justify-self: start; }
 }
+/* Real logos, all white */
+.experience .logo-mark img.logo-png { height: 34px; width: auto; max-width: 70%; }
+.experience .logo-mark img.logo-thin { height: 24px; }
+.experience .logo-mark img.logo-tall { height: 46px; }
+.experience .now-logo img.logo-penn { height: 60px; }
+@media (max-width: 768px) {
+  .experience .logo-mark:has(img.logo-png) { transform: none; }
+  .experience .logo-mark img.logo-png { height: 22px; max-width: 80%; }
+  .experience .logo-mark img.logo-thin { height: 15px; }
+  .experience .logo-mark img.logo-tall { height: 30px; }
+}
