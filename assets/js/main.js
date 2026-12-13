@@ -207,8 +207,12 @@
       let doc;
       try { doc = outer.contentDocument; } catch (e) { return; }
       if (!doc) return;
-      doc.querySelectorAll('iframe[src*="youtube"]').forEach((v) => {
-        v.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+      doc.querySelectorAll('.shot-video iframe').forEach((v) => {
+        if (v.src.includes('youtube')) {
+          v.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        } else {
+          v.src = v.src; // players without a pause API: reload to stop
+        }
       });
     });
   };
