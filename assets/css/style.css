@@ -1192,3 +1192,223 @@ body:has(#header.header-top) section .container {
 body:has(.projects-details)::before {
   background-image: none;
 }
+
+/*--------------------------------------------------------------
+# Experience: now cards + logo wall
+--------------------------------------------------------------*/
+.experience .now-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto 20px;
+}
+.experience .now-card {
+  position: relative;
+  padding: 36px 32px 28px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(24, 210, 110, 0.14), rgba(255, 255, 255, 0.02) 60%);
+  border: 1px solid rgba(24, 210, 110, 0.35);
+}
+.experience .now-badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #18d26e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.experience .now-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #18d26e;
+  animation: pulse 2s infinite;
+}
+.experience .now-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  margin-bottom: 18px;
+}
+.experience .now-logo img {
+  height: 46px;
+}
+.experience .now-card p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.experience .now-card p em,
+.experience .logo-meta em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 4px;
+}
+.experience .logo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.experience .logo-tile {
+  position: relative;
+  height: 120px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  outline: none;
+}
+.experience .logo-mark,
+.experience .logo-meta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.experience .logo-mark {
+  gap: 10px;
+  opacity: 0.6;
+}
+.experience .logo-mark img {
+  height: 34px;
+}
+.experience .logo-meta {
+  flex-direction: column;
+  padding: 0 16px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.experience .logo-meta strong {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #18d26e;
+}
+.experience .logo-tile:hover,
+.experience .logo-tile:focus {
+  border-color: rgba(24, 210, 110, 0.4);
+}
+.experience .logo-tile:hover .logo-mark,
+.experience .logo-tile:focus .logo-mark {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.experience .logo-tile:hover .logo-meta,
+.experience .logo-tile:focus .logo-meta {
+  opacity: 1;
+  transform: none;
+}
+/* Wordmarks for organisations without an open-licensed logo */
+.wm { color: #fff; line-height: 1; white-space: nowrap; }
+.wm-coinbase { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px; }
+.wm-penn { font-family: Georgia, "Times New Roman", serif; font-size: 44px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+.wm-penn small { font-family: "Raleway", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.wm-bloomberg { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px; }
+.wm-curvebeam { font-family: "Raleway", sans-serif; font-weight: 300; font-size: 30px; letter-spacing: 1px; }
+.wm-codepath { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 2px; text-align: left; line-height: 1.05; }
+.wm-code2040 { font-family: "Raleway", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 3px; }
+.wm-chase { font-family: "Open Sans", sans-serif; font-weight: 600; font-size: 18px; }
+.wm-microsoft { font-family: "Open Sans", sans-serif; font-weight: 600; font-size: 19px; }
+.wm-peco { font-family: "Raleway", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 4px; }
+.wm-drexel { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 26px; letter-spacing: 5px; }
+.ms-squares { display: grid; grid-template-columns: 12px 12px; gap: 2px; }
+.ms-squares i { width: 12px; height: 12px; background: #fff; }
+@media (hover: none) {
+  .experience .logo-tile { height: 140px; }
+  .experience .logo-mark { opacity: 0.85; inset: 0 0 46px 0; }
+  .experience .logo-meta { opacity: 1; transform: none; inset: auto 0 14px 0; }
+  .experience .logo-meta strong { font-size: 13px; }
+}
+@media (max-width: 768px) {
+  .experience .now-row { grid-template-columns: 1fr; }
+  .experience .logo-wall { grid-template-columns: repeat(2, 1fr); }
+  .wm-penn { font-size: 36px; }
+}
+
+/*--------------------------------------------------------------
+# Project pages: screenshots in device frames
+--------------------------------------------------------------*/
+.shot-browser {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1c1c1e;
+  padding-top: 26px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.shot-browser > span,
+.shot-browser > span::before,
+.shot-browser > span::after {
+  position: absolute;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.shot-browser > span { left: 12px; }
+.shot-browser > span::before { content: ""; top: 0; left: 15px; background: #febc2e; }
+.shot-browser > span::after { content: ""; top: 0; left: 30px; background: #28c840; }
+.shot-browser img {
+  display: block;
+  width: 100%;
+}
+.shot-browser.shot-small {
+  width: 62%;
+  margin: -22% -4% 0 auto;
+  z-index: 2;
+}
+.shot-phones {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.shot-phone {
+  width: 210px;
+  padding: 10px;
+  border-radius: 34px;
+  background: #1c1c1e;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.shot-phone:nth-child(2) { transform: translateY(36px); }
+.shot-phone img {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+}
+.shot-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.shot-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 768px) {
+  .shot-phone { width: 46%; }
+  .shot-browser.shot-small { margin-right: 0; }
+}
+.experience .now-logo img.logo-wide { height: auto; width: 200px; }
+.experience .logo-mark img.logo-mlh { height: auto; width: 120px; }
