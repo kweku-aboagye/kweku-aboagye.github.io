@@ -1160,3 +1160,35 @@ section .container {
   border-color: #18d26e;
   color: #18d26e;
 }
+
+/* Background bitmoji only behind the hero */
+body:has(#header.header-top)::before {
+  background-image: none;
+}
+
+/* Experience: earlier roles as one quiet line */
+.experience .timeline-list li.edu {
+  margin-top: 0;
+}
+.experience .previously {
+  max-width: 860px;
+  margin: 28px auto 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.45);
+}
+.experience .previously span {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+/* With the bitmoji gone behind sections, their dark panel is no longer needed */
+body:has(#header.header-top) section .container {
+  background: transparent;
+}
+body:has(.projects-details)::before {
+  background-image: none;
+}
