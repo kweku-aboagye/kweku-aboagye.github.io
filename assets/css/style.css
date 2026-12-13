@@ -1591,3 +1591,13 @@ body:has(.projects-details)::before {
 .app-tile i{position:absolute;right:12px;bottom:14px;color:rgba(255,255,255,.5)}
 @media(max-width:768px){.app-grid{grid-template-columns:1fr 1fr}}
 .app-tile div{padding-right:38px}
+
+/* Grouped projects with several links per tile (MLH) */
+.app-grid.app-grid-2{grid-template-columns:repeat(2,1fr)}
+.app-tile-links em{font-style:normal;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:2px}
+.app-tile-links .app-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 2px}
+.app-tile-links .app-links a{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;font-size:13px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50px;transition:.2s}
+.app-tile-links .app-links a:hover{border-color:#18d26e;color:#18d26e}
+.app-tile-links .app-links i{position:static;color:inherit}
+.app-tile-links:hover{border-color:#222}
+@media(max-width:768px){.app-grid.app-grid-2{grid-template-columns:1fr}}
