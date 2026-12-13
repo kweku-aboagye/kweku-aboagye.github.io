@@ -199,3 +199,17 @@
   });
 
 })()
+/**
+ * About section numbers, counted from the project cards so they never go stale
+ */
+(function() {
+  const counts = {
+    projects: document.querySelectorAll('.projects-item').length,
+    clients: document.querySelectorAll('.projects-wrap[data-client]').length,
+    wip: document.querySelectorAll('.projects-wip').length
+  }
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const n = counts[el.dataset.count]
+    if (n !== undefined) el.textContent = n
+  })
+})()

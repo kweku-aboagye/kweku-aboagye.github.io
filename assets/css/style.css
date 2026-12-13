@@ -665,6 +665,75 @@ section .container {
   right: 15px;
 }
 
+/* Card refinements: tech line, whole-card click, unified tone, WIP state */
+.projects .projects-wrap img {
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+.projects .projects-wrap .projects-info p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+/* The link icon stretches over the whole card so any tap opens it */
+.projects .projects-wrap .projects-links a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.projects .projects-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 4;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #18d26e;
+  border: 1px solid #18d26e;
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.7);
+}
+.projects .projects-wip {
+  cursor: default;
+}
+@media (hover: hover) {
+  .projects .projects-wrap img {
+    filter: grayscale(100%) brightness(0.85);
+  }
+  .projects .projects-wrap:hover img {
+    filter: grayscale(0%) brightness(1);
+    transform: scale(1.04);
+  }
+}
+/* Touch screens have no hover, so show the name and tech line all the time */
+@media (hover: none) {
+  .projects .projects-wrap .projects-info {
+    opacity: 1;
+    justify-content: flex-end;
+    align-items: flex-start;
+    text-align: left;
+    padding: 14px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0) 60%);
+  }
+  .projects .projects-wrap .projects-info::before,
+  .projects .projects-wrap .projects-info::after {
+    display: none;
+  }
+  .projects .projects-wrap .projects-info h4 {
+    font-size: 17px;
+    margin-bottom: 2px;
+  }
+  .projects .projects-wrap .projects-info p {
+    margin-bottom: 0;
+  }
+  .projects .projects-wrap .projects-links i {
+    display: none;
+  }
+}
+
 /*--------------------------------------------------------------
 # Projects Details
 --------------------------------------------------------------*/
@@ -833,4 +902,627 @@ section .container {
   font-size: 4em;
   line-height: 1;
   letter-spacing: -1px;
+}
+
+/*--------------------------------------------------------------
+# Minimal redesign (2026)
+--------------------------------------------------------------*/
+/* Hero: what I'm building right now */
+#header .now-building {
+  margin-top: 28px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#header .now-building a {
+  color: #fff;
+  border-bottom: 1px solid rgba(24, 210, 110, 0.6);
+}
+#header .now-building a:hover {
+  color: #18d26e;
+}
+#header .now-building .pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #18d26e;
+  box-shadow: 0 0 0 0 rgba(24, 210, 110, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 10px rgba(24, 210, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(24, 210, 110, 0); }
+}
+#header.header-top .now-building {
+  display: none;
+}
+
+/* About: one line, a few numbers, icons */
+.about-me .about-lead {
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 32px;
+}
+.about-me .about-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+.about-me .about-stats div {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.about-me .about-stats span {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #18d26e;
+  letter-spacing: 0;
+}
+.about-me .content ul.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.about-me .content ul.about-interests li {
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.about-me .content ul.about-interests i {
+  color: #18d26e;
+  font-size: 16px;
+  margin-right: 6px;
+}
+@media (max-width: 768px) {
+  .about-me .about-lead { font-size: 20px; }
+  .about-me .about-stats { gap: 24px; }
+  .about-me .about-stats span { font-size: 34px; }
+}
+
+/* Experience: company, role, year — one line each */
+.experience .timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 860px;
+}
+.experience .timeline-list li {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.experience .timeline-list strong {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #fff;
+}
+.experience .timeline-list span {
+  color: rgba(255, 255, 255, 0.6);
+}
+.experience .timeline-list em {
+  font-style: normal;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.experience .timeline-list li.current strong::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #18d26e;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.experience .timeline-list li.current em {
+  color: #18d26e;
+}
+.experience .timeline-list li.edu {
+  border-bottom: none;
+  margin-top: 12px;
+}
+@media (max-width: 576px) {
+  .experience .timeline-list li {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+  }
+  .experience .timeline-list span {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .experience .timeline-list em {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.btn-outline-green {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 1px solid #18d26e;
+  border-radius: 50px;
+  color: #18d26e;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+.btn-outline-green:hover {
+  background: #18d26e;
+  color: #000;
+}
+
+/* Contact: just the email, big */
+.contact .contact-simple {
+  padding-top: 20px;
+}
+.contact .contact-email {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(19px, 5vw, 48px);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.contact .contact-email i {
+  color: #18d26e;
+  font-size: 0.7em;
+}
+.contact .contact-email:hover {
+  color: #18d26e;
+}
+.contact .contact-loc {
+  margin: 16px 0 24px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.contact .contact-simple .social-links a {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-right: 18px;
+}
+.contact .contact-simple .social-links a:hover {
+  color: #18d26e;
+}
+
+/* Project pages: image, name, tags, one line, buttons */
+.projects-details .project-hero {
+  border-radius: 6px;
+}
+.projects-details .projects-info {
+  padding-top: 0;
+}
+.projects-details .projects-title {
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+.projects-details .project-context {
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 !important;
+  margin-bottom: 18px;
+}
+.projects-details .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.projects-details .projects-info ul.project-tags li {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+.projects-details .project-line {
+  font-size: 18px !important;
+  color: #fff;
+  padding: 0 !important;
+  margin-bottom: 24px;
+}
+.projects-details .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.projects-details .project-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  color: #fff;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.projects-details .project-actions a:hover {
+  border-color: #18d26e;
+  color: #18d26e;
+}
+
+/* Background bitmoji only behind the hero */
+body:has(#header.header-top)::before {
+  background-image: none;
+}
+
+/* Experience: earlier roles as one quiet line */
+.experience .timeline-list li.edu {
+  margin-top: 0;
+}
+.experience .previously {
+  max-width: 860px;
+  margin: 28px auto 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.45);
+}
+.experience .previously span {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+/* With the bitmoji gone behind sections, their dark panel is no longer needed */
+body:has(#header.header-top) section .container {
+  background: transparent;
+}
+body:has(.projects-details)::before {
+  background-image: none;
+}
+
+/*--------------------------------------------------------------
+# Experience: now cards + logo wall
+--------------------------------------------------------------*/
+.experience .now-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 960px;
+  margin: 0 auto 20px;
+}
+.experience .now-card {
+  position: relative;
+  padding: 36px 32px 28px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(24, 210, 110, 0.14), rgba(255, 255, 255, 0.02) 60%);
+  border: 1px solid rgba(24, 210, 110, 0.35);
+}
+.experience .now-badge {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #18d26e;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.experience .now-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #18d26e;
+  animation: pulse 2s infinite;
+}
+.experience .now-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  margin-bottom: 18px;
+}
+.experience .now-logo img {
+  height: 46px;
+}
+.experience .now-card p {
+  margin: 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.experience .now-card p em,
+.experience .logo-meta em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 4px;
+}
+.experience .logo-wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.experience .logo-tile {
+  position: relative;
+  height: 120px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  outline: none;
+}
+.experience .logo-mark,
+.experience .logo-meta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.experience .logo-mark {
+  gap: 10px;
+  opacity: 0.6;
+}
+.experience .logo-mark img {
+  height: 34px;
+}
+.experience .logo-meta {
+  flex-direction: column;
+  padding: 0 16px;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.experience .logo-meta strong {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  color: #18d26e;
+}
+.experience .logo-tile:hover,
+.experience .logo-tile:focus {
+  border-color: rgba(24, 210, 110, 0.4);
+}
+.experience .logo-tile:hover .logo-mark,
+.experience .logo-tile:focus .logo-mark {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+.experience .logo-tile:hover .logo-meta,
+.experience .logo-tile:focus .logo-meta {
+  opacity: 1;
+  transform: none;
+}
+/* Wordmarks for organisations without an open-licensed logo */
+.wm { color: #fff; line-height: 1; white-space: nowrap; }
+.wm-coinbase { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -1px; }
+.wm-penn { font-family: Georgia, "Times New Roman", serif; font-size: 44px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+.wm-penn small { font-family: "Raleway", sans-serif; font-size: 15px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.wm-bloomberg { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.5px; }
+.wm-curvebeam { font-family: "Raleway", sans-serif; font-weight: 300; font-size: 30px; letter-spacing: 1px; }
+.wm-codepath { font-family: "Poppins", sans-serif; font-weight: 800; font-size: 19px; letter-spacing: 2px; text-align: left; line-height: 1.05; }
+.wm-code2040 { font-family: "Raleway", sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 3px; }
+.wm-chase { font-family: "Open Sans", sans-serif; font-weight: 600; font-size: 18px; }
+.wm-microsoft { font-family: "Open Sans", sans-serif; font-weight: 600; font-size: 19px; }
+.wm-peco { font-family: "Raleway", sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 4px; }
+.wm-drexel { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 26px; letter-spacing: 5px; }
+.ms-squares { display: grid; grid-template-columns: 12px 12px; gap: 2px; }
+.ms-squares i { width: 12px; height: 12px; background: #fff; }
+@media (hover: none) {
+  .experience .logo-tile { height: 140px; }
+  .experience .logo-mark { opacity: 0.85; inset: 0 0 46px 0; }
+  .experience .logo-meta { opacity: 1; transform: none; inset: auto 0 14px 0; }
+  .experience .logo-meta strong { font-size: 13px; }
+}
+@media (max-width: 768px) {
+  .experience .now-row { grid-template-columns: 1fr; }
+  .experience .logo-wall { grid-template-columns: repeat(2, 1fr); }
+  .wm-penn { font-size: 36px; }
+}
+
+/*--------------------------------------------------------------
+# Project pages: screenshots in device frames
+--------------------------------------------------------------*/
+.shot-browser {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1c1c1e;
+  padding-top: 26px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.shot-browser > span,
+.shot-browser > span::before,
+.shot-browser > span::after {
+  position: absolute;
+  top: 9px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.shot-browser > span { left: 12px; }
+.shot-browser > span::before { content: ""; top: 0; left: 15px; background: #febc2e; }
+.shot-browser > span::after { content: ""; top: 0; left: 30px; background: #28c840; }
+.shot-browser img {
+  display: block;
+  width: 100%;
+}
+.shot-browser.shot-small {
+  width: 62%;
+  margin: -22% -4% 0 auto;
+  z-index: 2;
+}
+.shot-phones {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+.shot-phone {
+  width: 210px;
+  padding: 10px;
+  border-radius: 34px;
+  background: #1c1c1e;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.shot-phone:nth-child(2) { transform: translateY(36px); }
+.shot-phone img {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+}
+.shot-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.shot-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@media (max-width: 768px) {
+  .shot-phone { width: 46%; }
+  .shot-browser.shot-small { margin-right: 0; }
+}
+.experience .now-logo img.logo-wide { height: auto; width: 200px; }
+.experience .logo-mark img.logo-mlh { height: auto; width: 120px; }
+@media (max-width: 768px) {
+  .experience .logo-mark { transform: scale(0.75); }
+}
+
+/* Logo tiles: context always visible — logo up top, what it was underneath */
+.experience .logo-tile { height: 150px; }
+.experience .logo-mark { inset: 0 0 58px 0; opacity: 0.75; transform: none; }
+.experience .logo-meta {
+  inset: auto 0 0 0;
+  height: 58px;
+  opacity: 1;
+  transform: none;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+.experience .logo-meta strong {
+  flex: 1;
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.experience .logo-meta em { margin: 0; }
+.experience .logo-kind {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #18d26e;
+  border: 1px solid rgba(24, 210, 110, 0.4);
+  border-radius: 50px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.experience .logo-tile:hover .logo-mark,
+.experience .logo-tile:focus .logo-mark { opacity: 1; transform: none; }
+.experience .logo-tile:hover .logo-meta,
+.experience .logo-tile:focus .logo-meta { transform: none; }
+@media (hover: none) {
+  .experience .logo-tile { height: 150px; }
+  .experience .logo-mark { inset: 0 0 58px 0; }
+  .experience .logo-meta { inset: auto 0 0 0; }
+}
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 170px; }
+  .experience .logo-mark { inset: 0 0 78px 0; }
+  .experience .logo-meta { height: 78px; flex-direction: column; justify-content: center; align-items: flex-start; gap: 3px; padding: 0 12px; }
+  .experience .logo-meta strong { flex: none; max-width: 100%; font-size: 12px; }
+}
+/* Two-row caption so roles are never cut off */
+.experience .logo-tile { height: 168px; }
+.experience .logo-mark { inset: 0 0 72px 0; }
+.experience .logo-meta {
+  height: 72px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto auto;
+  align-content: center;
+  justify-items: start;
+  row-gap: 6px;
+  column-gap: 8px;
+}
+.experience .logo-kind { grid-column: 1; grid-row: 1; }
+.experience .logo-meta em { grid-column: 2; grid-row: 1; justify-self: end; }
+.experience .logo-meta strong { grid-column: 1 / -1; grid-row: 2; white-space: normal; overflow: visible; }
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 180px; }
+  .experience .logo-mark { inset: 0 0 84px 0; }
+  .experience .logo-meta { height: 84px; display: grid; }
+}
+/* Phones: one tile per row, logo left and caption right */
+@media (max-width: 768px) {
+  .experience .logo-wall { grid-template-columns: 1fr; gap: 10px; }
+  .experience .logo-tile { height: 96px; }
+  .experience .logo-mark { inset: 0 auto 0 0; width: 46%; transform: scale(0.62); }
+  .experience .logo-meta {
+    inset: 0 0 0 46%;
+    height: auto;
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+@media (max-width: 768px) {
+  .experience .logo-tile { height: 112px; }
+  .experience .logo-mark { width: 42%; }
+  .experience .logo-meta {
+    inset: 0 0 0 42%;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    row-gap: 4px;
+    padding: 0 14px;
+  }
+  .experience .logo-kind { grid-column: 1; grid-row: 1; }
+  .experience .logo-meta strong { grid-column: 1; grid-row: 2; }
+  .experience .logo-meta em { grid-column: 1; grid-row: 3; justify-self: start; }
+}
+/* Real logos, all white */
+.experience .logo-mark img.logo-png { height: 34px; width: auto; max-width: 70%; }
+.experience .logo-mark img.logo-thin { height: 24px; }
+.experience .logo-mark img.logo-tall { height: 46px; }
+.experience .now-logo img.logo-penn { height: 60px; }
+@media (max-width: 768px) {
+  .experience .logo-mark:has(img.logo-png) { transform: none; }
+  .experience .logo-mark img.logo-png { height: 22px; max-width: 80%; }
+  .experience .logo-mark img.logo-thin { height: 15px; }
+  .experience .logo-mark img.logo-tall { height: 30px; }
 }
