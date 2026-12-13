@@ -1526,3 +1526,46 @@ body:has(.projects-details)::before {
   .experience .logo-mark img.logo-thin { height: 15px; }
   .experience .logo-mark img.logo-tall { height: 30px; }
 }
+
+/* Card call to action: a quiet "View →" under the tech line instead of a link icon */
+.projects .projects-wip { cursor: pointer; }
+.projects .projects-wrap .projects-links a { font-size: 13px; }
+.projects .projects-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #18d26e;
+  border: 1px solid rgba(24, 210, 110, 0.6);
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.8);
+  transition: gap 0.25s ease, background 0.25s ease;
+}
+.projects .projects-wrap:hover .projects-view { gap: 10px; }
+@media (hover: none) {
+  .projects .projects-wrap .projects-links { position: absolute; right: 14px; bottom: 14px; }
+  .projects .projects-view { margin: 0; padding: 0; width: 32px; height: 32px; justify-content: center; font-size: 0; letter-spacing: 0; background: rgba(0, 0, 0, 0.5); }
+  .projects .projects-view i { font-size: 15px; display: inline-block !important; }
+}
+
+/* Detail pages: row of raw app screenshots, smaller phones under a video, WIP tag */
+.shot-row { display: flex; gap: 12px; margin-top: 16px; }
+.shot-row .shot-raw { flex: 1; border-radius: 14px; overflow: hidden; background: #111; }
+.shot-row .shot-raw img { width: 100%; height: 300px; object-fit: cover; object-position: top; display: block; }
+@media (max-width: 768px) { .shot-row .shot-raw img { height: 200px; } }
+.shot-phones.shot-phones-sm { margin-top: 16px; }
+.shot-phones.shot-phones-sm .shot-phone { max-width: 150px; }
+.project-wip {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: #18d26e;
+  border: 1px solid #18d26e;
+  border-radius: 50px;
+}
