@@ -1257,7 +1257,7 @@ body:has(.projects-details)::before {
 }
 .experience .logo-wall {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 12px;
   max-width: 960px;
   margin: 0 auto;
@@ -1526,3 +1526,68 @@ body:has(.projects-details)::before {
   .experience .logo-mark img.logo-thin { height: 15px; }
   .experience .logo-mark img.logo-tall { height: 30px; }
 }
+
+/* Card call to action: a quiet "View →" under the tech line instead of a link icon */
+.projects .projects-wip { cursor: pointer; }
+.projects .projects-wrap .projects-links a { font-size: 13px; }
+.projects .projects-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #18d26e;
+  border: 1px solid rgba(24, 210, 110, 0.6);
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.8);
+  transition: gap 0.25s ease, background 0.25s ease;
+}
+.projects .projects-wrap:hover .projects-view { gap: 10px; }
+@media (hover: none) {
+  .projects .projects-wrap .projects-links { position: absolute; right: 14px; bottom: 14px; }
+  .projects .projects-view { margin: 0; padding: 0; width: 32px; height: 32px; justify-content: center; font-size: 0; letter-spacing: 0; background: rgba(0, 0, 0, 0.5); }
+  .projects .projects-view i { font-size: 15px; display: inline-block !important; }
+}
+
+/* Detail pages: row of raw app screenshots, smaller phones under a video, WIP tag */
+.shot-row { display: flex; gap: 12px; margin-top: 16px; }
+.shot-row .shot-raw { flex: 1; border-radius: 14px; overflow: hidden; background: #111; }
+.shot-row .shot-raw img { width: 100%; height: 300px; object-fit: cover; object-position: top; display: block; }
+@media (max-width: 768px) { .shot-row .shot-raw img { height: 200px; } }
+.shot-phones.shot-phones-sm { margin-top: 16px; }
+.shot-phones.shot-phones-sm .shot-phone { max-width: 150px; }
+.project-wip {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 10px;
+  font-size: 11px;
+  color: #18d26e;
+  border: 1px solid #18d26e;
+  border-radius: 50px;
+}
+.experience .logo-meta em { white-space: nowrap; }
+.experience .logo-meta .logo-kind { white-space: nowrap; letter-spacing: 0.8px; }
+@media (min-width: 769px) {
+  .experience .logo-meta { padding: 0 14px; }
+  .experience .logo-meta em { letter-spacing: 0.3px; font-size: 11.5px; }
+  .experience .logo-meta .logo-kind { padding: 2px 7px; }
+}
+@media (min-width: 769px) and (max-width: 991px) {
+  .experience .logo-wall { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* CodePath iOS apps: one details page with a tile per app */
+.app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.app-tile{display:flex;flex-direction:column;background:#111;border:1px solid #222;border-radius:14px;overflow:hidden;color:#fff;position:relative;transition:border-color .2s}
+.app-tile:hover{border-color:#18d26e;color:#fff}
+.app-tile img{width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(100%)}
+.app-tile:hover img{filter:none}
+.app-tile div{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.app-tile strong{font-size:15px}.app-tile span{font-size:13px;color:rgba(255,255,255,.6)}
+.app-tile i{position:absolute;right:12px;bottom:14px;color:rgba(255,255,255,.5)}
+@media(max-width:768px){.app-grid{grid-template-columns:1fr 1fr}}
+.app-tile div{padding-right:38px}

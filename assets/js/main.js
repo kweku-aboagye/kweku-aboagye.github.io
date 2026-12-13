@@ -198,13 +198,34 @@
     height: '90vh'
   });
 
-})()
+  /**
+   * Pause any YouTube video on a details page once it is swiped away or closed
+   */
+  const pauseVideos = (root) => {
+    if (!root) return;
+    root.querySelectorAll('iframe').forEach((outer) => {
+      let doc;
+      try { doc = outer.contentDocument; } catch (e) { return; }
+      if (!doc) return;
+      doc.querySelectorAll('.shot-video iframe').forEach((v) => {
+        if (v.src.includes('youtube')) {
+          v.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+        } else {
+          v.src = v.src; // players without a pause API: reload to stop
+        }
+      });
+    });
+  };
+  projectsDetailsLightbox.on('slide_changed', ({ prev }) => pauseVideos(prev && prev.slideNode));
+  projectsDetailsLightbox.on('close', () => pauseVideos(document.querySelector('.glightbox-container')));
+
+})();
 /**
  * About section numbers, counted from the project cards so they never go stale
  */
 (function() {
   const counts = {
-    projects: document.querySelectorAll('.projects-item').length,
+    projects: [...document.querySelectorAll('.projects-item')].reduce((n, el) => n + Number(el.dataset.apps || 1), 0),
     clients: document.querySelectorAll('.projects-wrap[data-client]').length,
     wip: document.querySelectorAll('.projects-wip').length
   }
@@ -212,4 +233,4 @@
     const n = counts[el.dataset.count]
     if (n !== undefined) el.textContent = n
   })
-})()
+})();
