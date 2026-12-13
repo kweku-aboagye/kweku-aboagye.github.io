@@ -903,3 +903,260 @@ section .container {
   line-height: 1;
   letter-spacing: -1px;
 }
+
+/*--------------------------------------------------------------
+# Minimal redesign (2026)
+--------------------------------------------------------------*/
+/* Hero: what I'm building right now */
+#header .now-building {
+  margin-top: 28px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#header .now-building a {
+  color: #fff;
+  border-bottom: 1px solid rgba(24, 210, 110, 0.6);
+}
+#header .now-building a:hover {
+  color: #18d26e;
+}
+#header .now-building .pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #18d26e;
+  box-shadow: 0 0 0 0 rgba(24, 210, 110, 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 10px rgba(24, 210, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(24, 210, 110, 0); }
+}
+#header.header-top .now-building {
+  display: none;
+}
+
+/* About: one line, a few numbers, icons */
+.about-me .about-lead {
+  font-family: "Poppins", sans-serif;
+  font-size: 26px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 32px;
+}
+.about-me .about-stats {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 32px;
+}
+.about-me .about-stats div {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.about-me .about-stats span {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #18d26e;
+  letter-spacing: 0;
+}
+.about-me .content ul.about-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+}
+.about-me .content ul.about-interests li {
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+.about-me .content ul.about-interests i {
+  color: #18d26e;
+  font-size: 16px;
+  margin-right: 6px;
+}
+@media (max-width: 768px) {
+  .about-me .about-lead { font-size: 20px; }
+  .about-me .about-stats { gap: 24px; }
+  .about-me .about-stats span { font-size: 34px; }
+}
+
+/* Experience: company, role, year — one line each */
+.experience .timeline-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 860px;
+}
+.experience .timeline-list li {
+  display: grid;
+  grid-template-columns: 200px 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.experience .timeline-list strong {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  color: #fff;
+}
+.experience .timeline-list span {
+  color: rgba(255, 255, 255, 0.6);
+}
+.experience .timeline-list em {
+  font-style: normal;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.experience .timeline-list li.current strong::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #18d26e;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.experience .timeline-list li.current em {
+  color: #18d26e;
+}
+.experience .timeline-list li.edu {
+  border-bottom: none;
+  margin-top: 12px;
+}
+@media (max-width: 576px) {
+  .experience .timeline-list li {
+    grid-template-columns: 1fr auto;
+    row-gap: 2px;
+  }
+  .experience .timeline-list span {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 14px;
+  }
+  .experience .timeline-list em {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+.btn-outline-green {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 1px solid #18d26e;
+  border-radius: 50px;
+  color: #18d26e;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+.btn-outline-green:hover {
+  background: #18d26e;
+  color: #000;
+}
+
+/* Contact: just the email, big */
+.contact .contact-simple {
+  padding-top: 20px;
+}
+.contact .contact-email {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(19px, 5vw, 48px);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.contact .contact-email i {
+  color: #18d26e;
+  font-size: 0.7em;
+}
+.contact .contact-email:hover {
+  color: #18d26e;
+}
+.contact .contact-loc {
+  margin: 16px 0 24px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.contact .contact-simple .social-links a {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-right: 18px;
+}
+.contact .contact-simple .social-links a:hover {
+  color: #18d26e;
+}
+
+/* Project pages: image, name, tags, one line, buttons */
+.projects-details .project-hero {
+  border-radius: 6px;
+}
+.projects-details .projects-info {
+  padding-top: 0;
+}
+.projects-details .projects-title {
+  font-size: 34px;
+  margin-bottom: 6px;
+}
+.projects-details .project-context {
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 0 !important;
+  margin-bottom: 18px;
+}
+.projects-details .project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.projects-details .projects-info ul.project-tags li {
+  margin: 0;
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+.projects-details .project-line {
+  font-size: 18px !important;
+  color: #fff;
+  padding: 0 !important;
+  margin-bottom: 24px;
+}
+.projects-details .project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.projects-details .project-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50px;
+  color: #fff;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.projects-details .project-actions a:hover {
+  border-color: #18d26e;
+  color: #18d26e;
+}
